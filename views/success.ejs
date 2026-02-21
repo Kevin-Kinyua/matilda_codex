@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials-head', { title: 'Payment Success' }) %>
+</head>
+<body class="bg-slate-50">
+  <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+    <div class="card border-0 shadow-soft rounded-4 p-4 p-md-5 text-center" style="max-width: 640px; width: 100%;">
+      <div class="text-5xl mb-3">🎉</div>
+      <h1 class="h2 fw-bold mb-3">Payment Successful</h1>
+      <% if (error) { %>
+        <p class="text-secondary mb-4"><%= error %></p>
+      <% } else { %>
+        <p class="text-secondary mb-4">Your order is confirmed. Your secure download link is ready below.</p>
+      <% } %>
+
+      <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <% if (downloadUrl) { %>
+          <a href="<%= downloadUrl %>" class="btn btn-dark rounded-pill px-4">Download PDF</a>
+        <% } %>
+        <a href="/" class="btn btn-outline-secondary rounded-pill px-4">Back to Store</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

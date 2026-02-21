@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials-head', { title: 'Add Product' }) %>
+</head>
+<body class="bg-slate-50">
+  <nav class="navbar bg-white shadow-sm">
+    <div class="container py-2">
+      <a class="navbar-brand fw-semibold" href="/">Matilda Digital Store</a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="mx-auto card border-0 rounded-4 shadow-soft p-4 p-md-5" style="max-width: 760px;">
+      <h1 class="h3 fw-bold mb-4">Add Product</h1>
+
+      <% if (message) { %>
+        <div class="alert alert-success rounded-3"><%= message %></div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="alert alert-danger rounded-3"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/admin/add-product" class="row g-3">
+        <input type="hidden" name="adminKey" value="<%= adminKey %>" />
+
+        <div class="col-12">
+          <label class="form-label">Title</label>
+          <input name="title" class="form-control" placeholder="Minimalist Weekly Planner" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <textarea name="description" class="form-control" rows="3" placeholder="Describe the value this PDF provides." required></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Price (USD)</label>
+          <input type="number" name="price" class="form-control" step="0.01" min="0" required />
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Image URL</label>
+          <input name="imageUrl" class="form-control" placeholder="https://..." required />
+        </div>
+        <div class="col-12">
+          <label class="form-label">PDF File Path (inside /private)</label>
+          <input name="pdfFilePath" class="form-control" placeholder="planners/weekly-planner.pdf" required />
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-dark rounded-pill px-4" type="submit">Save Product</button>
+          <a class="btn btn-outline-secondary rounded-pill px-4" href="/">Back</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

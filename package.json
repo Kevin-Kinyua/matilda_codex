@@ -1,0 +1,30 @@
+{
+  "name": "digital-pdf-store",
+  "version": "1.0.0",
+  "description": "Production-ready digital PDF store with Stripe checkout and secure downloads",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "stripe",
+    "mongodb",
+    "digital-downloads",
+    "pdf-store"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "stripe": "^16.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
